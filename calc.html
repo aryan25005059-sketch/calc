@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Calculator</title>
+  <style>
+    body { font-family: Arial; text-align: center; padding: 50px; background: #f0f0f0; }
+    input, button { padding: 15px; margin: 10px; font-size: 20px; }
+    button { width: 70px; }
+    #result { width: 284px; text-align: right; }
+  </style>
+</head>
+<body>
+
+  <h2>Simple Calculator</h2>
+  <input type="text" id="result" value="0" readonly>
+
+  <br><br>
+
+  <button onclick="add('7')">7</button>
+  <button onclick="add('8')">8</button>
+  <button onclick="add('9')">9</button>
+  <button onclick="add('/')">/</button>
+  <br>
+
+  <button onclick="add('4')">4</button>
+  <button onclick="add('5')">5</button>
+  <button onclick="add('6')">6</button>
+  <button onclick="add('*')">×</button>
+  <br>
+
+  <button onclick="add('1')">1</button>
+  <button onclick="add('2')">2</button>
+  <button onclick="add('3')">3</button>
+  <button onclick="add('-')">−</button>
+  <br>
+
+  <button onclick="add('0')">0</button>
+  <button onclick="add('.')">.</button>
+  <button onclick="clearAll()">C</button>
+  <button onclick="add('+')">+</button>
+  <br><br>
+
+  <button onclick="calculate()" style="width:300px; background:#4CAF50; color:white;">=</button>
+
+  <script>
+    function add(val) {
+      let display = document.getElementById("result");
+      if (display.value === "0") {
+        display.value = val;
+      } else {
+        display.value += val;
+      }
+    }
+
+    function clearAll() {
+      document.getElementById("result").value = "0";
+    }
+
+    function calculate() {
+      let display = document.getElementById("result");
+      try {
+        display.value = eval(display.value);
+      } catch {
+        display.value = "Error";
+      }
+    }
+  </script>
+
+</body>
+</html>
